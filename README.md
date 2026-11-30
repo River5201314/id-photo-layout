@@ -10,7 +10,7 @@
 - **号码照**：固定二寸比例，可填写证件号码并合成到照片下方。
 - **边框**：智能按底色判断 / 固定边框两种模式。
 - **导出**：保存为 JPEG 图片或 PDF；导出记录可在记录页预览、再次保存。
-- **双语**：中文、维吾尔语全局切换，维文使用内置字体。
+- **双语**：中文、维吾尔语全局切换。
 
 ## 技术栈
 
@@ -54,9 +54,16 @@ app/src/main/java/com/osmanjan/idphoto/
 
 ## 第三方与字体声明
 
-- **Roboto** 字体：Apache-2.0，许可证全文见 `third_party_notices/ROBOTO_LICENSE.txt`。
+- **Roboto** 字体：Apache-2.0，声明见 `third_party_notices/ROBOTO_LICENSE.txt`，许可证全文见根目录 `LICENSE`。
 - AndroidX、Compose、Coroutines 等依赖均采用 Apache-2.0。
 - 界面组件库 COUI：第三方组件，许可以其源码仓库为准。
+
+## 随仓库分发的资源说明
+
+本仓库通过文本通道分发，**未包含二进制字体文件与位图图标**：
+
+- 维语内置 TTF、Roboto TTF 未入库；界面回退系统默认字体。如需与发布包一致的字体，可将对应 TTF 放入 `app/src/main/res/font/`，并在 `i18n/Strings.kt`、`MainActivity.kt` 中恢复 `R.font.*` 引用。
+- 启动图标使用 `drawable/ic_launcher_foreground.xml` 矢量前景 + 自适应图标（`mipmap-anydpi-v26/`）；各密度位图未入库。
 
 ## 许可证
 
