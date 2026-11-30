@@ -14,6 +14,10 @@
   <img alt="license" src="https://img.shields.io/badge/license-Apache--2.0-orange">
 </p>
 
+<p align="center">
+  ⭐ 如果这个小工具帮到了你，欢迎点个 Star，会让我开心很久 🥰
+</p>
+
 ## 📥 下载
 
 最新安装包见 [Releases](https://github.com/River5201314/id-photo-layout/releases)。
@@ -101,6 +105,8 @@ app/src/main/java/com/osmanjan/idphoto/
 
 里面是一个固定二寸比例的号码照小工具：填写证件号码后，把号码合成到照片下方，可单独导出一张 JPG。
 
+> 小插曲：这个功能一直没找到更顺手的入口位置，就先临时定在长按标题上了；以后想到更合适的地方再挪过去 😆
+
 ## 📜 第三方与字体声明
 
 - **Roboto** 字体：Apache-2.0，声明见 `third_party_notices/ROBOTO_LICENSE.txt`，许可证全文见根目录 `LICENSE`。
@@ -114,9 +120,12 @@ app/src/main/java/com/osmanjan/idphoto/
 - **启动图标**：矢量前景 `drawable/ic_launcher_foreground.xml` + 自适应图标配置（`mipmap-anydpi-v26/`），各密度位图位于 `mipmap-*/`；矢量源见根目录 `app_icon.svg`。
 - **署名标志**：OS monogram 位图位于 `drawable/osmanli_mark.png`。
 
-## 📄 许可证
+## 📄 许可证与署名
 
 本项目采用 **Apache-2.0** 许可证，详见 [LICENSE](LICENSE)。
+
+- 👤 原作者：**Osmanli**（Osmanjan Nurmamat，[@River5201314](https://github.com/River5201314)）
+- 二次分发、转载，或基于本项目修改后再发布时，请保留 `LICENSE` 中的版权署名；如确有特殊原因无法保留，也请在说明处注明原作者。
 
 <p align="center">
   <img src="app/src/main/res/drawable/osmanli_mark.png" width="34" alt="Osmanli">
