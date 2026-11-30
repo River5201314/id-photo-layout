@@ -1,30 +1,41 @@
-# id-photo-layout（证件照排版）
+<p align="center">
+  <img src="app_icon.svg" width="120" alt="证件照排版图标">
+</p>
 
-一款基于 Kotlin + Jetpack Compose 的 Android 证件照排版工具：选择照片后按证件照规格自动排版到相纸，支持单规格 / 混搭多规格排版、格子点选与多选替换、号码照、导出图片或 PDF，并提供中文 / 维吾尔语双语界面，文案字典可按需要扩展其他语言。
+<h1 align="center">id-photo-layout · 证件照排版</h1>
 
-## 下载
+<p align="center">
+  一款基于 Kotlin + Jetpack Compose 的 Android 证件照排版工具：选好照片，按证件照规格自动排版到相纸。
+</p>
 
-最新发布见 [Releases](https://github.com/River5201314/id-photo-layout/releases)。
+<p align="center">
+  <a href="https://github.com/River5201314/id-photo-layout/releases/tag/1.0.0"><img alt="release" src="https://img.shields.io/badge/release-1.0.0-blue"></a>
+  <img alt="platform" src="https://img.shields.io/badge/platform-Android%2013%2B-3ddc84">
+  <img alt="license" src="https://img.shields.io/badge/license-Apache--2.0-orange">
+</p>
 
-- 安装包：`id-photo-layout-1.0.0.apk`
-- 版本：versionCode 100 / versionName 1.0.0
-- 系统要求：Android 13（minSdk 33）及以上；ABI：arm64-v8a
-- 大小：10,172,116 字节（约 9.7 MB）
-- SHA-256：`88101dc642ca8d48ca29eb2d1b17649dc9d4bda9d3fc6ea6357cfb6c1d0e189b`
-- SHA-1：`0b397b4903185efda52a9035e74dfbfe85a2f6e4`
+## 📥 下载
 
-## 功能
+最新安装包见 [Releases](https://github.com/River5201314/id-photo-layout/releases)。
 
-- **证件照规格**：一寸、小一寸、大一寸、二寸、小二寸、签证照等常用规格。
-- **相纸尺寸**：5 寸、6 寸、7 寸、A4。
-- **排版模式**：单规格满版排版；混搭模式下多种规格按二维装箱紧凑混排。
-- **格子点选与替换**：自定义模式下可单独点选某一格、单选替换照片，也可多选一对多、逐格替换；开箱默认开启。
-- **号码照**：固定二寸比例，可填写证件号码并合成到照片下方。
-- **边框**：智能按底色自动判断 / 固定边框两种模式，出厂默认智能判断。
-- **导出**：保存为 JPEG 图片或 PDF；导出记录可在记录页预览、再次保存。
-- **双语与可扩展字典**：中文、维吾尔语全局切换；文案集中在字典文件，可自行翻译接入其他语言。
+- 📦 安装包：`id-photo-layout-1.0.0.apk`
+- 🏷️ 版本：versionCode 100 / versionName 1.0.0
+- 📱 系统要求：Android 13（minSdk 33）及以上；ABI：arm64-v8a
+- 🗂️ 大小：10,172,116 字节（约 9.7 MB）
+- 🔏 SHA-256：`88101dc642ca8d48ca29eb2d1b17649dc9d4bda9d3fc6ea6357cfb6c1d0e189b`
+- 🔏 SHA-1：`0b397b4903185efda52a9035e74dfbfe85a2f6e4`
 
-## 技术栈
+## ✨ 功能
+
+- 📐 **证件照规格**：一寸、小一寸、大一寸、二寸、小二寸、签证照等常用规格。
+- 🖼️ **相纸尺寸**：5 寸、6 寸、7 寸、A4。
+- 🧩 **排版模式**：单规格满版排版；混搭模式下多种规格按二维装箱紧凑混排。
+- ✏️ **格子点选与替换**：自定义模式下可单独点选某一格、单选替换照片，也可多选一对多、逐格替换；开箱默认开启。
+- 🖨️ **边框**：智能按底色自动判断 / 固定边框两种模式，出厂默认智能判断。
+- 💾 **导出**：保存为 JPEG 图片或 PDF；导出记录可在记录页预览、再次保存。
+- 🌐 **双语与可扩展字典**：中文、维吾尔语全局切换；文案集中在字典文件，可自行翻译接入其他语言。
+
+## 🧰 技术栈
 
 - Kotlin、Jetpack Compose（UI / Foundation / Animation）
 - AndroidX Activity / Lifecycle
@@ -32,7 +43,7 @@
 - COUI（coui-kmp，Apache-2.0）、COUI Kit（ItosEO，MPL-2.0）界面组件
 - 自定义自绘底部抽屉、遮罩与交互动画
 
-## 构建
+## 🛠️ 构建
 
 - Android Studio Hedgehog 或更新版本
 - JDK 17
@@ -55,7 +66,7 @@ key.password=******
 
 未配置签名时，release 构建不挂载签名配置，可直接用 debug 签名调试。
 
-## 目录结构
+## 📁 目录结构
 
 ```
 app/src/main/java/com/osmanjan/idphoto/
@@ -67,7 +78,7 @@ app/src/main/java/com/osmanjan/idphoto/
 └── i18n/Strings.kt             # 语言枚举、文案字典、取词函数与字体
 ```
 
-## 翻译 / 新增语言
+## 🌍 翻译 / 新增语言
 
 界面文案集中在 `i18n/Strings.kt`，按「字典 key → 各语言译文」组织。当前内置中文（`ZH`）与维吾尔语（`UG`）。
 
@@ -84,19 +95,31 @@ app/src/main/java/com/osmanjan/idphoto/
 3. 若新语言是 RTL 书写方向，在 `MainActivity` 的语言方向判断里为该语言提供 `LayoutDirection.Rtl`；若系统缺少该语言字体，在 `Strings.kt` 定义 `FontFamily` 并把字体文件放入 `app/src/main/res/font/`。
 4. 底部语言切换按钮遍历 `Lang.values()`，枚举补全后会自动出现新选项，无需改动按钮布局。
 
-## 第三方与字体声明
+## 🥚 隐藏彩蛋
+
+> 平时藏得比较深，留个小线索：在规格页**长按规格标题**，会滑出一个专属抽屉。
+
+里面是一个固定二寸比例的号码照小工具：填写证件号码后，把号码合成到照片下方，可单独导出一张 JPG。
+
+## 📜 第三方与字体声明
 
 - **Roboto** 字体：Apache-2.0，声明见 `third_party_notices/ROBOTO_LICENSE.txt`，许可证全文见根目录 `LICENSE`。
 - **UKIJ Tor** 维语字体：LGPL-2.1+，声明见 `third_party_notices/UKIJ_TOR_LICENSE.txt`。
 - AndroidX、Compose、Coroutines 等依赖均采用 Apache-2.0。
 - COUI（coui-kmp）采用 Apache-2.0；COUI Kit（ItosEO, COUI-Kit）采用 MPL-2.0。
 
-## 随仓库分发的资源
+## 🗂️ 随仓库分发的资源
 
 - **字体**：Roboto Regular（Apache-2.0）、UKIJ Tor（LGPL-2.1+）位于 `app/src/main/res/font/`，许可声明见 `third_party_notices/`。
 - **启动图标**：矢量前景 `drawable/ic_launcher_foreground.xml` + 自适应图标配置（`mipmap-anydpi-v26/`），各密度位图位于 `mipmap-*/`；矢量源见根目录 `app_icon.svg`。
 - **署名标志**：OS monogram 位图位于 `drawable/osmanli_mark.png`。
 
-## 许可证
+## 📄 许可证
 
 本项目采用 **Apache-2.0** 许可证，详见 [LICENSE](LICENSE)。
+
+<p align="center">
+  <img src="app/src/main/res/drawable/osmanli_mark.png" width="34" alt="Osmanli">
+  <br>
+  <sub>Osmanli</sub>
+</p>
