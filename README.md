@@ -1,22 +1,35 @@
 # id-photo-layout（证件照排版）
 
-一款基于 Kotlin + Jetpack Compose 的 Android 证件照排版工具：选择照片后按证件照规格自动排版到相纸，支持单规格 / 混搭多规格排版、号码照、导出图片或 PDF，并提供中文 / 维吾尔语双语界面。
+一款基于 Kotlin + Jetpack Compose 的 Android 证件照排版工具：选择照片后按证件照规格自动排版到相纸，支持单规格 / 混搭多规格排版、格子点选与多选替换、号码照、导出图片或 PDF，并提供中文 / 维吾尔语双语界面，文案字典可按需要扩展其他语言。
+
+## 下载
+
+最新发布见 [Releases](https://github.com/River5201314/id-photo-layout/releases)。
+
+- 安装包：`id-photo-layout-1.0.0.apk`
+- 版本：versionCode 100 / versionName 1.0.0
+- 系统要求：Android 13（minSdk 33）及以上；ABI：arm64-v8a
+- 大小：10,172,116 字节（约 9.7 MB）
+- SHA-256：`88101dc642ca8d48ca29eb2d1b17649dc9d4bda9d3fc6ea6357cfb6c1d0e189b`
+- SHA-1：`0b397b4903185efda52a9035e74dfbfe85a2f6e4`
 
 ## 功能
 
 - **证件照规格**：一寸、小一寸、大一寸、二寸、小二寸、签证照等常用规格。
 - **相纸尺寸**：5 寸、6 寸、7 寸、A4。
 - **排版模式**：单规格满版排版；混搭模式下多种规格按二维装箱紧凑混排。
+- **格子点选与替换**：自定义模式下可单独点选某一格、单选替换照片，也可多选一对多、逐格替换；开箱默认开启。
 - **号码照**：固定二寸比例，可填写证件号码并合成到照片下方。
-- **边框**：智能按底色判断 / 固定边框两种模式。
+- **边框**：智能按底色自动判断 / 固定边框两种模式，出厂默认智能判断。
 - **导出**：保存为 JPEG 图片或 PDF；导出记录可在记录页预览、再次保存。
-- **双语**：中文、维吾尔语全局切换。
+- **双语与可扩展字典**：中文、维吾尔语全局切换；文案集中在字典文件，可自行翻译接入其他语言。
 
 ## 技术栈
 
 - Kotlin、Jetpack Compose（UI / Foundation / Animation）
 - AndroidX Activity / Lifecycle
 - kotlinx-coroutines
+- COUI（coui-kmp，Apache-2.0）、COUI Kit（ItosEO，MPL-2.0）界面组件
 - 自定义自绘底部抽屉、遮罩与交互动画
 
 ## 构建
@@ -46,24 +59,44 @@ key.password=******
 
 ```
 app/src/main/java/com/osmanjan/idphoto/
-├── MainActivity.kt        # 根状态、导航、各抽屉与页面
-├── model/IdSpec.kt        # 规格 / 相纸 / 混搭条目模型
-├── repo/                  # 合成、导出、记录与设置持久化
-└── i18n/Strings.kt       # 中维文案字典与语言切换
+├── MainActivity.kt             # 根状态、导航、各抽屉与页面
+├── model/IdSpec.kt             # 规格 / 相纸 / 混搭条目模型
+├── repo/
+│   ├── PhotoRepository.kt      # 合成、导出、记录持久化
+│   └── SettingsRepository.kt    # 设置持久化
+└── i18n/Strings.kt             # 语言枚举、文案字典、取词函数与字体
 ```
+
+## 翻译 / 新增语言
+
+界面文案集中在 `i18n/Strings.kt`，按「字典 key → 各语言译文」组织。当前内置中文（`ZH`）与维吾尔语（`UG`）。
+
+**字典结构**
+
+- `enum class Lang`：每个语言一项，`code` 用于持久化，`nativeLabel` 是该语言对自己的称呼（显示在切换按钮上）。
+- `STRINGS`：`key → Pair(中文, 维语)` 词条表；`tr(key, lang)` 按当前语言取对应译文，缺词回退到 key 本身。
+- 规格名、相纸名单独用 `name_spec_<规格>`、`name_paper_<相纸>` 词条，不在通用词条里。
+
+**接入一种新语言的步骤**
+
+1. 在 `Lang` 枚举里新增一项（如 `EN("en", "English")`），并在 `fromCode` 里补上解析分支。
+2. 把 `STRINGS` 的取值扩展为对应语言数量的映射（或改成 `Map<String, Map<Lang, String>>`），在 `tr` 中按 `lang` 取译文；逐条补齐通用词条与 `name_spec_*` / `name_paper_*` 名词条。
+3. 若新语言是 RTL 书写方向，在 `MainActivity` 的语言方向判断里为该语言提供 `LayoutDirection.Rtl`；若系统缺少该语言字体，在 `Strings.kt` 定义 `FontFamily` 并把字体文件放入 `app/src/main/res/font/`。
+4. 底部语言切换按钮遍历 `Lang.values()`，枚举补全后会自动出现新选项，无需改动按钮布局。
 
 ## 第三方与字体声明
 
 - **Roboto** 字体：Apache-2.0，声明见 `third_party_notices/ROBOTO_LICENSE.txt`，许可证全文见根目录 `LICENSE`。
+- **UKIJ Tor** 维语字体：LGPL-2.1+，声明见 `third_party_notices/UKIJ_TOR_LICENSE.txt`。
 - AndroidX、Compose、Coroutines 等依赖均采用 Apache-2.0。
-- 界面组件库 COUI：第三方组件，许可以其源码仓库为准。
+- COUI（coui-kmp）采用 Apache-2.0；COUI Kit（ItosEO, COUI-Kit）采用 MPL-2.0。
 
 ## 随仓库分发的资源说明
 
 本仓库通过文本通道分发，**未包含二进制字体文件与位图图标**：
 
 - 维语内置 TTF、Roboto TTF 未入库；界面回退系统默认字体。如需与发布包一致的字体，可将对应 TTF 放入 `app/src/main/res/font/`，并在 `i18n/Strings.kt`、`MainActivity.kt` 中恢复 `R.font.*` 引用。
-- 启动图标使用 `drawable/ic_launcher_foreground.xml` 矢量前景 + 自适应图标（`mipmap-anydpi-v26/`）；各密度位图未入库。
+- 启动图标使用矢量前景 + 自适应图标配置；各密度位图与署名标志位图未入库，矢量源见根目录 `app_icon.svg`。
 
 ## 许可证
 
