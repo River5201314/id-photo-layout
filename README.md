@@ -91,12 +91,11 @@ app/src/main/java/com/osmanjan/idphoto/
 - AndroidX、Compose、Coroutines 等依赖均采用 Apache-2.0。
 - COUI（coui-kmp）采用 Apache-2.0；COUI Kit（ItosEO, COUI-Kit）采用 MPL-2.0。
 
-## 随仓库分发的资源说明
+## 随仓库分发的资源
 
-本仓库通过文本通道分发，**未包含二进制字体文件与位图图标**：
-
-- 维语内置 TTF、Roboto TTF 未入库；界面回退系统默认字体。如需与发布包一致的字体，可将对应 TTF 放入 `app/src/main/res/font/`，并在 `i18n/Strings.kt`、`MainActivity.kt` 中恢复 `R.font.*` 引用。
-- 启动图标使用矢量前景 + 自适应图标配置；各密度位图与署名标志位图未入库，矢量源见根目录 `app_icon.svg`。
+- **字体**：Roboto Regular（Apache-2.0）、UKIJ Tor（LGPL-2.1+）位于 `app/src/main/res/font/`，许可声明见 `third_party_notices/`。
+- **启动图标**：矢量前景 `drawable/ic_launcher_foreground.xml` + 自适应图标配置（`mipmap-anydpi-v26/`），各密度位图位于 `mipmap-*/`；矢量源见根目录 `app_icon.svg`。
+- **署名标志**：OS monogram 位图位于 `drawable/osmanli_mark.png`。
 
 ## 许可证
 
