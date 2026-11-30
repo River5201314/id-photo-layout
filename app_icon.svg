@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080">
+  <defs>
+    <linearGradient id="ringGrad" gradientUnits="userSpaceOnUse" x1="175" y1="300" x2="902" y2="800">
+      <stop offset="0" stop-color="#FF7A28"/>
+      <stop offset="0.22" stop-color="#FE8340"/>
+      <stop offset="0.40" stop-color="#EE6AA6"/>
+      <stop offset="0.55" stop-color="#D967C6"/>
+      <stop offset="0.64" stop-color="#A55CFB"/>
+      <stop offset="0.80" stop-color="#A35DFB"/>
+      <stop offset="0.94" stop-color="#6B62F9"/>
+      <stop offset="1" stop-color="#6B62F9"/>
+    </linearGradient>
+    <linearGradient id="figGrad" gradientUnits="userSpaceOnUse" x1="450" y1="400" x2="690" y2="700">
+      <stop offset="0" stop-color="#FA707E"/>
+      <stop offset="0.25" stop-color="#F76F85"/>
+      <stop offset="0.54" stop-color="#EF6CA2"/>
+      <stop offset="0.77" stop-color="#D966CB"/>
+      <stop offset="1" stop-color="#9B5CF9"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="1080" height="1080" fill="#D4CCD9"/>
+
+  <!-- 白色圆角卡片 -->
+  <rect x="32" y="25" width="1012" height="1030" rx="248" fill="#FDFDFD"/>
+
+  <!-- 渐变圆角方环（外框减内框） -->
+  <path fill="url(#ringGrad)" fill-rule="evenodd"
+        d="M 323 200 H 754 A 148 148 0 0 1 902 348 V 735 A 148 148 0 0 1 754 883 H 323 A 148 148 0 0 1 175 735 V 348 A 148 148 0 0 1 323 200 Z
+           M 345 294 H 733 A 78 78 0 0 1 811 372 V 721 A 78 78 0 0 1 733 799 H 345 A 78 78 0 0 1 267 721 V 372 A 78 78 0 0 1 345 294 Z"/>
+
+  <!-- 头部 -->
+  <circle cx="538.5" cy="492" r="89" fill="url(#figGrad)"/>
+
+  <!-- 肩部（穹顶形） -->
+  <path fill="url(#figGrad)"
+        d="M 397 683 C 397 630 445 599 541 599 C 637 599 685 630 685 683 Q 685 695 673 695 L 409 695 Q 397 695 397 683 Z"/>
+</svg>

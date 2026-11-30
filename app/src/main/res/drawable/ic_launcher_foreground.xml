@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="1080dp"
+    android:height="1080dp"
+    android:viewportWidth="1080"
+    android:viewportHeight="1080">
+
+    <group
+        android:scaleX="0.82"
+        android:scaleY="0.82"
+        android:pivotX="540"
+        android:pivotY="540">
+
+        <!-- 渐变环（外框减内框，evenOdd 镂空） -->
+        <path
+            android:fillType="evenOdd"
+            android:pathData="M 323 200 H 754 A 148 148 0 0 1 902 348 V 735 A 148 148 0 0 1 754 883 H 323 A 148 148 0 0 1 175 735 V 348 A 148 148 0 0 1 323 200 Z M 345 294 H 733 A 78 78 0 0 1 811 372 V 721 A 78 78 0 0 1 733 799 H 345 A 78 78 0 0 1 267 721 V 372 A 78 78 0 0 1 345 294 Z">
+            <aapt:fillColor>
+                <aapt:gradient
+                    android:type="linear"
+                    android:startX="175"
+                    android:startY="300"
+                    android:endX="902"
+                    android:endY="800">
+                    <aapt:stop android:offset="0" android:color="#FF7A28" />
+                    <aapt:stop android:offset="0.22" android:color="#FE8340" />
+                    <aapt:stop android:offset="0.40" android:color="#EE6AA6" />
+                    <aapt:stop android:offset="0.55" android:color="#D967C6" />
+                    <aapt:stop android:offset="0.64" android:color="#A55CFB" />
+                    <aapt:stop android:offset="0.80" android:color="#A35DFB" />
+                    <aapt:stop android:offset="0.94" android:color="#6B62F9" />
+                    <aapt:stop android:offset="1" android:color="#6B62F9" />
+                </aapt:gradient>
+            </aapt:fillColor>
+        </path>
+
+        <!-- 头部（circle 转 path） -->
+        <path android:pathData="M 449.5 492 a 89 89 0 1 0 178 0 a 89 89 0 1 0 -178 0 Z">
+            <aapt:fillColor>
+                <aapt:gradient
+                    android:type="linear"
+                    android:startX="450"
+                    android:startY="400"
+                    android:endX="690"
+                    android:endY="700">
+                    <aapt:stop android:offset="0" android:color="#FA707E" />
+                    <aapt:stop android:offset="0.25" android:color="#F76F85" />
+                    <aapt:stop android:offset="0.54" android:color="#EF6CA2" />
+                    <aapt:stop android:offset="0.77" android:color="#D966CB" />
+                    <aapt:stop android:offset="1" android:color="#9B5CF9" />
+                </aapt:gradient>
+            </aapt:fillColor>
+        </path>
+
+        <!-- 肩部穹顶 -->
+        <path android:pathData="M 397 683 C 397 630 445 599 541 599 C 637 599 685 630 685 683 Q 685 695 673 695 L 409 695 Q 397 695 397 683 Z">
+            <aapt:fillColor>
+                <aapt:gradient
+                    android:type="linear"
+                    android:startX="450"
+                    android:startY="400"
+                    android:endX="690"
+                    android:endY="700">
+                    <aapt:stop android:offset="0" android:color="#FA707E" />
+                    <aapt:stop android:offset="0.25" android:color="#F76F85" />
+                    <aapt:stop android:offset="0.54" android:color="#EF6CA2" />
+                    <aapt:stop android:offset="0.77" android:color="#D966CB" />
+                    <aapt:stop android:offset="1" android:color="#9B5CF9" />
+                </aapt:gradient>
+            </aapt:fillColor>
+        </path>
+    </group>
+</vector>
