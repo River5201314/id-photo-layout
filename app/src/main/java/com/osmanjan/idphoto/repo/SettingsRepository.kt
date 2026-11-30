@@ -28,7 +28,7 @@ object SettingsRepository {
 
     fun loadBorderMode(context: Context): String =
         context.getSharedPreferences(PREF, Context.MODE_PRIVATE)
-            .getString(KEY_BORDER_MODE, BORDER_FIXED) ?: BORDER_FIXED
+            .getString(KEY_BORDER_MODE, BORDER_SMART) ?: BORDER_SMART
 
     fun saveBorderMode(context: Context, mode: String) {
         context.getSharedPreferences(PREF, Context.MODE_PRIVATE)
@@ -55,7 +55,7 @@ object SettingsRepository {
 
     fun loadCustomMode(context: Context): Boolean =
         context.getSharedPreferences(PREF, Context.MODE_PRIVATE)
-            .getBoolean(KEY_CUSTOM, false)
+            .getBoolean(KEY_CUSTOM, true)
 
     fun saveCustomMode(context: Context, on: Boolean) {
         context.getSharedPreferences(PREF, Context.MODE_PRIVATE)

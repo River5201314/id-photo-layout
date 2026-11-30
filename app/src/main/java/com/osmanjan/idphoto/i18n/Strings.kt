@@ -2,6 +2,8 @@ package com.osmanjan.idphoto.i18n
 
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.Font
+import com.osmanjan.idphoto.R
 
 /**
  * 应用支持的语言。code 用于持久化，nativeLabel 是该语言对自己的称呼（用于切换按钮）。
@@ -19,10 +21,10 @@ enum class Lang(val code: String, val nativeLabel: String) {
 val LocalLang = compositionLocalOf { Lang.ZH }
 
 /**
- * 维语界面字体。开源仓库未随附内置 TTF，回退系统默认字体；
- * 中文界面同样走系统默认字体。
+ * 维语全局强制使用打包进 APK 的这款 TTF，不依赖系统字体是否覆盖维文。
+ * 中文界面仍走系统默认字体。
  */
-val UG_FONT_FAMILY: FontFamily = FontFamily.Default
+val UG_FONT_FAMILY: FontFamily = FontFamily(Font(R.font.ukijtor))
 
 /**
  * 文案字典：key → 中文 / 维语。
@@ -48,7 +50,7 @@ private val STRINGS: Map<String, Pair<String, String>> = mapOf(
     "record_resave_pdf" to ("PDF 暂不支持再次保存" to "PDF نى قايتا ساقلاش قوللانمايدۇ"),
     "record_preview" to ("预览" to "كۆرۈش"),
     "record_save_again" to ("保存到相册" to "ئامبارغا ساقلاش"),
-    "record_clear_title" to ("清空记录؟" to "خاتىرە تازىلانسۇن؟"),
+    "record_clear_title" to ("清空记录？" to "خاتىرە تازىلانسۇن؟"),
     "record_clear_msg" to ("将删除本地导出记录，相册原图不受影响" to "يەرلىك چىقىرىلغان خاتىرىلەر ئۆچۈرۈلىدۇ، ئالبومدىكى ئەسلى رەسىملەرگە تەسىر يەتمەيدۇ"),
     "count_unit" to ("张" to "دانە"),
 
@@ -113,10 +115,11 @@ private val STRINGS: Map<String, Pair<String, String>> = mapOf(
     "settings_language" to ("语言" to "تىل"),
     "settings_language_sub" to ("选择应用显示语言" to "ئەپنىڭ كۆرۈنۈش تىلىنى تاللاڭ"),
     "settings_oss" to ("开源库" to "ئوچۇق كود كۇتۇبخانىلىرى"),
-    "settings_oss_sub" to ("本应用使用的第三方开源组件及许可" to "بۇ ئەپ ئىشلەتكەن ئۈچىنچى تەرەپ ئوچۇق كود كومپونېنتلىرى ۋە ئىجازەتنامىسى"),
+    "settings_oss_sub" to ("本应用使用的开源组件及许可" to "بۇ ئەپ ئىشلەتكەن ئوچۇق كود كومپونېنتلىرى ۋە ئىجازەتنامىسى"),
     "oss_title" to ("开源库" to "ئوچۇق كود كۇتۇبخانىلىرى"),
     "oss_apache" to ("Apache-2.0" to "Apache-2.0"),
-    "oss_thirdparty" to ("第三方组件，许可见其源码仓库" to "ئۈچىنچى تەرەپ كومپونېنتى، ئىجازەتنامىسى مەنبە ئامبىرىدا"),
+    "oss_mpl" to ("MPL-2.0" to "MPL-2.0"),
+    "oss_lgpl" to ("LGPL-2.1+" to "LGPL-2.1+"),
     "oss_note" to ("感谢以下开源项目的贡献" to "تۆۋەندىكى ئوچۇق كود تۈرلىرىگە رەھمەت"),
 
     // 提示

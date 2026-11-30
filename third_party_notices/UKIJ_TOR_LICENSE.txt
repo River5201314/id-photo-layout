@@ -1,0 +1,24 @@
+UKIJ Tor 字体（维语内置字体）第三方声明
+==========================================
+
+字体名称：UKIJ Tor Regular，Version 3.00（2010-12-23）
+字体文件：app/src/main/res/font/ukijtor.ttf
+
+版权所有：
+  © 2010 Tursun Sultan
+  Uyghur Computer Science Association (UKIJ)
+  来源：http://www.ukij.org/fonts
+  联系：alplar@hotmail.com
+
+许可协议：
+  本字体依据 GNU  Lesser General Public License（LGPL，LGPL-2.1 或后续版本）
+  随本项目二进制分发。
+  许可全文：https://www.gnu.org/licenses/lgpl.html
+
+使用与再分发说明：
+  - 本项目未修改该字体文件。
+  - 若对该字体本身进行修改并再分发，修改部分须按 LGPL 条款相应开放。
+  - 字体名 UKIJ、UKIJ Tor 归原作者与 UKIJ 所有；本项目仅在合规前提下内嵌使用。
+
+本仓库根目录 LICENSE（Apache-2.0）仅覆盖本项目自有的源代码，不影响上述第三方字体
+遵循的 LGPL 条款。
